@@ -2,6 +2,22 @@
 
 <!-- changelog subagent 會在此處插入最新條目 -->
 
+## 2026-08-25 — expire_coupon cronjob spec 補充：執行時機依據、job_started_at、分批併發控管
+
+**背景**：`expire_coupon` spec（2026-08-20 初版）對執行時機的緩衝依據、時間比對基準、批次併發控管三處僅有結論或留白，未說明具體機制。本次針對這三處補充實作細節並定案。
+
+**異動文件**：
+- `docs/cronjobs/Cronjob Spec - expire_coupon.md`
+
+**核心決策（已定案）**：
+- **執行時機緩衝依據**：`00:10`（UTC+8）並非任意數字——ALB timeout 為 60 秒，前一日最晚發起的 `create_order` 請求至多於 `00:01` 前即完成或逾時中止，且正常情況下前一日的 `create_order` 已完成選券，故 `00:10` 已足夠涵蓋緩衝
+- **時間比對基準改為 `job_started_at`**：篩選條件由逐批呼叫 `now()` 改為 `expired_at < job_started_at`；`job_started_at` 於 Job 啟動時取值一次，全部批次共用同一時間值，不隨各批次實際執行時間點重新取值，避免同一次執行內因跨批次時間基準不同造成判斷不一致
+- **分批處理與併發控管機制**：
+  - 每批最多處理 1,000 張候選券
+  - 每批以單一條件式 `UPDATE` 更新（非逐張 `UPDATE`），執行時重新確認 coupon ID、`status='available'`、`expired_at < job_started_at`
+  - 每批完成後比對「候選券數量」與「實際更新數量」：一致則寫入 `coupon_event_logs` 並提交；不一致則視為非預期併發異動，拋出 `UpdateCouponFailed`，該批 update 與 event logs 全部 rollback
+- **併發異動不細分原因，維持整批 rollback（已定案）**：條件式 `UPDATE` 無法區分「候選券被 `create_order` 搶先轉 `consuming`（2026-08-20 已定案之正常 FIFO 結果）」與「其他非預期原因造成的數量落差」，兩者皆觸發整批 rollback（含批次內其餘原本合法可更新的券），而非僅跳過衝突的那一筆。維持此設計、不特別區分兩種情境：凌晨時段候選券恰好被搶先選中的機率極低，且此為條件式 `UPDATE` 換取「不逐張加鎖、不逐張判斷」效能與簡潔性的必然取捨；整批失敗不影響最終資料正確性，下次排程重跑會自然補齊，僅延後該批完成時間
+
 ## 2026-08-20 — 新建 expire_coupon cronjob spec：DB 狀態回壓機制（第一支 cronjob 規格）
 
 **背景**：系統目前各前台 API 與 `create_order` 清算邏輯皆已各自即時比對 `expired_at` 與當下時間判定過期，因此 `coupons.status` 欄位已過期卻仍為 `available` 的 DB 髒資料不影響業務正確性。然「狀態欄位不誠實」會造成未來 admin 後台查詢、報表分析等直接信任 `status` 欄位的場景誤判，且每新增一個讀取路徑都必須重新實作「`status=available` 且 `expired_at` 未到期」的雙條件判斷，形成重複邏輯與遺漏風險。新建 `expire_coupon` cronjob 純粹用於資料衛生（housekeeping）：將 DB 狀態與實際過期事實同步。
