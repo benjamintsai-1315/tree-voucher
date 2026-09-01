@@ -2,6 +2,21 @@
 
 <!-- changelog subagent 會在此處插入最新條目 -->
 
+## 2026-09-01（訂正） — get_member_orders：與內部參考版本比對後多項事實性訂正
+
+**背景**：與內部參考版本逐項比對，發現 spec 文件中多處與實際設計或實作不符，進行事實性訂正（無業務邏輯變更）。
+
+**改動**：
+- 欄位更名：`cash_amount` → `order_amount`（本次刷卡金額欄位）
+- Authorization API Key placeholder 訂正：`treecoupon_frontend_api_key` → `treecoupon_cr_api_key`
+- 排序欄位訂正：`id ASC` → `order_id ASC`（列表排序時間相同時的 tie-break 欄位）
+- `member_id` 限制條件訂正：「最多 64 字」→ `UUID`（精確定義格式與長度）
+- `limit` request parameter 補上上限：新增 `max: 1000` 限制條件
+- `coupon_usage_summary` 補上排序說明：陣列本身固定依 `(campaign_id, campaign_name)` ASC 排序（先前遺漏之說明）
+- 修正 2026-08-05（訂正）之改動：`coupon_discount_amount` 確認為 coupon 建立時寫入的**快照欄位**（而非由聚合列計算而得），欄位說明與邏輯說明回復為快照定義；分組鍵維持不變（單張券折抵金額於 campaign 建立後不可變更，同一 `campaign_id` 底下恆為同一值，故不列入分組鍵）
+
+**檔案異動**：`docs/api/API Spec - get_member_orders.md`
+
 ## 2026-08-25 — expire_coupon cronjob spec 補充：執行時機依據、job_started_at、分批併發控管
 
 **背景**：`expire_coupon` spec（2026-08-20 初版）對執行時機的緩衝依據、時間比對基準、批次併發控管三處僅有結論或留白，未說明具體機制。本次針對這三處補充實作細節並定案。
