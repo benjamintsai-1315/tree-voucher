@@ -2,6 +2,40 @@
 
 <!-- changelog subagent 會在此處插入最新條目 -->
 
+## 2026-09-04 — 新建 detect_stuck_states cronjob spec：偵測卡住的 pending orders／consuming coupons 並發 Sentry 告警（第二支 cronjob 規格）
+
+**背景**：`create_order` 清算流程若在最終 transaction 前意外中斷，會留下 `orders.status='pending'` 與 `coupons.status='consuming'` 卡住不動的資料（見 `expire_coupon` spec「範圍排除」已標註此為待補充問題）。目前系統無主動掃描機制，此類卡住資料只能靠偶然發現。新建 `detect_stuck_states` cronjob，純粹用於「儘早發現、發送告警」，不做自動修復（自動回收機制屬另案規格）。
+
+**新增文件**：
+- `docs/cronjobs/Cronjob Spec - detect_stuck_states.md`
+- `docs/README.md` 同步新增該 spec 索引項
+
+**核心決策（已定案）**：
+- **偵測範圍**：`orders.status='pending'` 超過 30 分鐘（以 `created_at` 為基準）、`coupons.status='consuming'` 超過 30 分鐘（以 `updated_at` 為基準）；**明確排除 `orders.status='processing'`**——`processing` 是正常等待銀行呼叫 `batch_finalize_orders` 終結的狀態，可能正常停留數小時至數天，非異常滯留，若用同一 30 分鐘閾值判斷會天天誤報
+- **排程**：每日一次，`00:20`（UTC+8），與 `expire_coupon`（`00:10`）錯開執行，兩者互不依賴
+- **時間欄位選用**：`orders` 無 `updated_at` 欄位，因 `pending` 為訂單建立當下的初始狀態且狀態機單向推進，改用 `created_at` 判斷「進入 `pending` 已多久」不影響正確性；`coupons.updated_at` 沿用 `expire_coupon` 已確立之「狀態轉換時更新」慣例
+- **動作範圍**：純讀取＋告警，不寫入任何資料（不同於 `expire_coupon` 會實際回壓狀態）；同一筆卡住資料會在後續每次執行持續被重複告警，直到人工處理為止，此為刻意設計、非缺陷，依賴 Sentry 自身的 issue 分組機制避免告警分散
+
+**待確認**（已在 spec 文件中明確標註為 open，不影響核心邏輯定案）：
+- Sentry 告警聚合方式（目前設計為每次執行、每個清單各發一筆彙總告警，而非逐筆各自告警）
+- 執行頻率是否需要比 daily 更即時（先依 daily 定案）
+- Sentry 告警實際發送方式／fingerprint／分組策略等技術細節
+- 告警後是否需要自動建立追蹤工單
+
+## 2026-09-01 — batch_finalize_orders：重新對照銀行 PDF 定案，item 建立與逐行解析改回全非同步架構
+
+**背景**：與銀行提供的 PDF 規格逐項重新比對，發現「item 建立與 `INVALID_JSON`／`INVALID_PAYLOAD`／`DUPLICATE_ORDER_ID` 判定於同步階段執行」與 PDF 的全非同步設計不同——此點原是 2026-07-30 演變出的設計，並於 2026-08-06（見下方同名條目）與 PM 確認保留。本次重新比對後，PM 決議推翻該次確認，改為完全依循 PDF 的非同步架構；同時發現 S3 路徑、檔案大小邊界、cancel 使用情境觸發條件三處為當初謄寫 PDF 時的疏漏，一併訂正。
+
+**改動**：
+- **`docs/api/API Spec - batch_finalize_orders.md`**：
+  - item 建立、逐行解析（`INVALID_JSON`／`INVALID_PAYLOAD`／`DUPLICATE_ORDER_ID` 判定）全數改回**非同步**階段（background job 內以 100 行一 chunk 執行）；同步階段僅驗證 `request_id` 冪等性與檔案大小、上傳原始檔至 S3，不再逐行解析
+  - `finalize_requests.total_count`／`success_count`／`error_count` 改為非同步全部處理完成後才寫入（原為同步階段即設定 `total_count`）
+  - S3 原始檔路徑修正為 `tree_coupon_{env}_s3/finalize_requests/{request_id}/source.ndjson`（原誤植為 `orders/finalize_requests/{request_id}.ndjson`，與 PDF 原文不符，屬謄寫疏漏非刻意設計）
+  - 檔案大小門檻由 `< 10MB` 修正為 `≤ 10MB`（含邊界，與 PDF 一致）
+  - 退刷（cancel）使用情境補回「商戶逾期未申請出帳」之觸發條件（原僅列「商戶申請刷退」，遺漏 PDF 中的第二種觸發情境）
+
+**取代先前決策**：本次推翻 2026-08-06「保留同步階段建立 item」之確認；`DUPLICATE_ORDER_ID` 判定時機維持非同步不變（此點兩版設計一致，未受影響）
+
 ## 2026-09-01（訂正） — get_member_orders：與內部參考版本比對後多項事實性訂正
 
 **背景**：與內部參考版本逐項比對，發現 spec 文件中多處與實際設計或實作不符，進行事實性訂正（無業務邏輯變更）。
