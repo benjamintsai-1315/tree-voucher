@@ -52,3 +52,4 @@
 | Job | 檔案 |
 |---|---|
 | `expire_coupon` | `docs/cronjobs/Cronjob Spec - expire_coupon.md`（核心邏輯已定案，監控／告警機制待確認，見文件內標註） |
+| `detect_stuck_states` | `docs/cronjobs/Cronjob Spec - detect_stuck_states.md`（偵測卡在 `pending`／`consuming` 過久的 orders／coupons 並發 Sentry 告警；純偵測不修復，告警發送細節待確認，見文件內標註） |
