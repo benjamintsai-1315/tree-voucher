@@ -149,14 +149,15 @@
 
 **驗證失敗回應（共同定義，各 spec 不重複列）**：`API Key` 無效或未帶 → `401 Unauthorized`；來源 IP 不在白名單 → `403 Forbidden`。
 
-### Asana 工單位置
+### Asana 工單預設位置
 
-所有 tree-voucher 2.0 ticket 掛在以下 Epic 底下：
-- **Project ID**：`1210249403386665`
-- **Epic Task ID**：`1215416108595901`
-- **Epic URL**：https://app.asana.com/1/1203639205197867/project/1210249403386665/task/1215416108595901
+- **Project 小樹生活**：`1210194710906502`
+- **Backlog**：`1210260582779961`
+- **Specs Needed**：`1218536301561128`
+- **Ready to Go**：`1210194710906507`
+- **預設負責人 Benjamin Tsai**：`1210041632958364`
 
-查詢或建立 ticket 時，asana-pm / asana-status 應以此 Epic 為起點。
+asana-pm / asana-status 未收到其他明確位置時，使用以上 project 與流程 section。建立前先搜尋既有單，避免重複。
 
 ---
 
@@ -184,7 +185,7 @@
 | `api-doc` | API spec 產出與更新（依賴 schema 更新完成） | Sonnet |
 | `doc-update` | 文件寫入 | Sonnet |
 | `comms` | 溝通草稿（建 Gmail 草稿須任務描述含 `CREATE_GMAIL_DRAFT: true`） | Sonnet |
-| `asana-pm` | Asana 寫入操作（無 `USER_CONFIRMED: true` 時僅產草稿） | Sonnet |
+| `asana-pm` | Asana 建立／更新與職能層級拆單 | Sonnet |
 | `spec-review` | 文件邏輯審查，輸出問題清單（只讀不寫） | Opus |
 
 ### 何時並行 spawn
@@ -195,7 +196,7 @@
 ### 何時串行（有依賴關係）
 - schema 更新 → 才能跑 api-doc
 - doc-update → 才能跑 changelog（changelog 依賴文件內容）
-- Asana 工單操作草稿產出 → 使用者確認 → 才執行實際操作
+- Asana 建立／更新 → 驗證 project、section、assignee 與描述內容
 
 ### 何時直接回答（不用 sub-agent）
 - 使用者問簡單概念或定義
@@ -233,7 +234,7 @@
 | 進度原因 | 為什麼、卡住、delay | asana-status + git-status |
 | 文件狀態 | 文件、spec、有沒有寫 | docs-status + doc-reader |
 | 溝通需求 | 通知、email、跟客戶說 | comms |
-| 工單操作 | 建立、更新、指派 | asana-pm（產出草稿，等待確認） |
+| 工單操作 | 建立、更新、指派 | asana-pm（明確要求開單時直接執行） |
 | 文件邏輯審查（單份） | review、審查、有沒有問題、找漏洞 | spec-review（見下方審查原則） |
 | 全專案復盤（多份/全部） | 復盤、audit、全面 review、體檢、盤點漏洞、找出所有歧義 | `spec-audit` skill（編排全 spec 審查，見該 skill 定義） |
 
@@ -290,9 +291,12 @@ C. [具體行動]（若適用）
 - 不得直接發送 email（只產出草稿交使用者確認）
 
 ### Asana 操作規則（重要）
-- **任何 Asana 寫入操作（建立、更新、指派、加 comment）一律需要使用者明確同意後才執行**
-- 流程：spawn asana-pm（任務描述**不含** `USER_CONFIRMED: true`）→ 取得 `[ASANA_DRAFT]` 草稿 → 呈現給使用者確認 → 使用者同意後，再次 spawn asana-pm 並在任務描述**第一行**加上 `USER_CONFIRMED: true` → 執行實際寫入
-- `USER_CONFIRMED: true` 只能在使用者於**本次對話中明確同意該份草稿**後加上，不得預先加上或憑推測加上
+- 使用者明確要求建立、記錄或更新工單時直接執行；PO 訪談中表示要開單記錄也視為明確授權
+- 主單維持 `Context / User Story / To-do`；細部規格引用 SPEC
+- 自動子單只依實際涉及職能建立 `BE / FE / QA`，不預先按 API、實作步驟、SPEC 或 QA 測試活動拆細；各職能於討論後自行定義細部待辦
+- 建立前搜尋並更新既有單避免重複；保留訪談來源與待確認事項；未給日期不猜期限
+- section 依釐清程度使用 Backlog、Specs Needed 或 Ready to Go，且不把已開發／QA／完成的既有單退回前段
+- 完成後驗證 project、section、assignee、描述與職能子單，並回報連結
 - 查詢類操作（asana-status、search）不需確認，可直接執行
 
 ### docs/ 結構慣例

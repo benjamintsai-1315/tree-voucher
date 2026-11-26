@@ -1,0 +1,7 @@
+interface:
+  display_name: "Outline Docs"
+  short_description: "Manage project docs through Outline MCP"
+  default_prompt: "Use $outline-docs to find and update this project's documentation in Outline."
+
+policy:
+  allow_implicit_invocation: true

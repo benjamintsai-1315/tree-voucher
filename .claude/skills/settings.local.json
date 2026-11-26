@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp /Users/benjamin_tsai/Desktop/tree_voucher/asana-scrum-ticket/SKILL.md /Users/benjamin_tsai/Desktop/tree_voucher/.claude/skills/asana-scrum-ticket.md)",
+      "Bash(cp /Users/benjamin_tsai/Desktop/tree_voucher/push-and-verify-pages/SKILL.md /Users/benjamin_tsai/Desktop/tree_voucher/.claude/skills/push-and-verify-pages.md)",
+      "Bash(cp /Users/benjamin_tsai/Desktop/tree_voucher/tree-voucher-api-spec/SKILL.md /Users/benjamin_tsai/Desktop/tree_voucher/.claude/skills/tree-voucher-api-spec.md)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(gh pr:*)",
+      "Bash(brew list:*)",
+      "Bash(python3 -c \"import pypdf\")",
+      "Bash(python3 -c \"import fitz\")",
+      "Bash(python3 -c \"import PyPDF2\")"
+    ]
+  }
+}

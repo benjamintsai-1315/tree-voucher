@@ -1,0 +1,16 @@
+version: 1
+server: outline
+workspace_url: https://outline.orca-hub.com
+
+scope:
+  collection_id: 46f951e6-bbc0-4ead-b5ee-baf318edc87e
+  root_document_id: 5e4ecd26-93a1-48c4-911c-e2b3e445bde8
+
+defaults:
+  language: zh-TW
+  publish: false
+  sync: manual
+
+mappings:
+  - local: docs/misc/2026-11-24-lion-travel-enterprise-subsidy-balance-voucher-requirements.md
+    document_id: 01c00aa5-8e5f-479a-882e-039829bb0f10
