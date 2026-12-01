@@ -294,21 +294,33 @@
         .principle p { margin-top: 4px; font-size: 18px; line-height: 1.45; color: var(--muted); }
 
         /* === SLIDE 3: FIVE DIMENSIONS === */
-        .dimension-formula { display: flex; align-items: stretch; margin-top: 28px; border: 2px solid var(--ink); background: var(--paper); }
-        .dimension-formula span { flex: 1; padding: 16px 8px; text-align: center; border-right: 1px solid var(--ink); font-size: 21px; font-weight: 800; }
+        .dimension-formula { display: flex; align-items: stretch; margin-top: 18px; border: 2px solid var(--ink); background: var(--paper); }
+        .dimension-formula span { flex: 1; padding: 12px 8px; text-align: center; border-right: 1px solid var(--ink); font-size: 20px; font-weight: 800; }
         .dimension-formula span:last-child { border-right: 0; }
         .dimension-formula i { display: grid; place-items: center; width: 40px; background: var(--secondary); color: var(--ink); font-style: normal; font-weight: 900; }
-        .dimension-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 24px; height: 600px; }
-        .dimension-card { position: relative; border: 1.5px solid var(--ink); background: rgba(247,247,243,.96); padding: 76px 22px 22px; }
-        .dimension-card .dimension-no { position: absolute; left: 0; top: 0; width: 62px; height: 58px; display: grid; place-items: center; background: var(--red); color: white; font: 800 24px/1 var(--font-display); }
-        .dimension-card h3 { font-size: 29px; line-height: 1.2; margin-bottom: 18px; }
-        .dimension-card p { min-height: 76px; font-size: 18px; line-height: 1.45; color: var(--muted); }
-        .dimension-card ul { list-style: none; padding: 16px 0 0; margin-top: 12px; border-top: 1px solid var(--line); }
-        .dimension-card li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 600; line-height: 1.3; }
+        .tree-voucher-path { display: grid; grid-template-columns: 138px repeat(5, 1fr); align-items: stretch; margin-top: 12px; border: 2px solid var(--red); background: var(--soft-red); }
+        .tree-voucher-path b { display: grid; place-items: center; padding: 10px; background: var(--red); color: white; font-size: 18px; }
+        .tree-voucher-path span { position: relative; display: grid; place-items: center; padding: 10px 20px 10px 8px; text-align: center; font-size: 16px; font-weight: 800; }
+        .tree-voucher-path span:not(:last-child)::after { content: "→"; position: absolute; right: -7px; color: var(--red); font-size: 19px; }
+        .dimension-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 16px; height: 520px; }
+        .dimension-card { position: relative; border: 1.5px solid var(--ink); background: rgba(247,247,243,.96); padding: 67px 20px 18px; }
+        .dimension-card .dimension-no { position: absolute; left: 0; top: 0; width: 58px; height: 52px; display: grid; place-items: center; background: var(--red); color: white; font: 800 22px/1 var(--font-display); }
+        .dimension-card h3 { font-size: 27px; line-height: 1.2; margin-bottom: 10px; }
+        .dimension-card p { min-height: 65px; font-size: 17px; line-height: 1.42; color: var(--muted); }
+        .dimension-card ul { list-style: none; padding: 11px 0 0; margin-top: 8px; border-top: 1px solid var(--line); }
+        .dimension-card li { padding: 6px 4px 6px 8px; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 600; line-height: 1.3; }
         .dimension-card li em { float: right; padding: 3px 6px; font: 700 10px/1 var(--font-display); letter-spacing: .04em; font-style: normal; }
         .dimension-card .current-item em { background: var(--ink); color: white; }
-        .dimension-card .future-item { color: var(--muted); }
-        .dimension-card .future-item em { border: 1px solid var(--secondary); color: #6B4500; background: var(--soft-secondary); }
+        .dimension-card .next-item { color: var(--ink); }
+        .dimension-card .next-item em { border: 1px solid var(--secondary); color: #6B4500; background: var(--soft-secondary); }
+        .dimension-card .discuss-item { color: var(--muted); }
+        .dimension-card .discuss-item em { border: 1px dashed var(--ink); color: var(--ink); background: white; }
+        .dimension-card .tree-voucher-item { box-shadow: inset 6px 0 0 var(--red); background: var(--soft-red); color: var(--ink); }
+        .status-legend { display: flex; justify-content: flex-end; gap: 16px; margin-top: 9px; font: 700 12px/1 var(--font-display); color: var(--muted); }
+        .status-legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -2px; border: 1px solid var(--ink); }
+        .status-legend .now::before { background: var(--ink); }
+        .status-legend .next::before { background: var(--soft-secondary); border-color: var(--secondary); }
+        .status-legend .discuss::before { background: white; border-style: dashed; }
 
         /* === SLIDE 4: OPERATING MODEL === */
         .operating-layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 38px; margin-top: 30px; height: 698px; }
@@ -332,20 +344,32 @@
         .field b { display: block; font-size: 21px; margin-bottom: 7px; }
         .field span { font-size: 17px; line-height: 1.45; color: var(--muted); }
 
-        /* === SLIDE 5: SCENARIO MATRIX === */
-        .matrix-wrap { margin-top: 24px; border-top: 3px solid var(--ink); }
+        /* === SLIDE 4: SCENARIO & BUSINESS MODEL === */
+        .matrix-wrap { margin-top: 16px; border-top: 3px solid var(--ink); }
         .scenario-table { width: 100%; border-collapse: collapse; table-layout: fixed; background: rgba(247,247,243,.96); }
-        .scenario-table th { padding: 14px 12px; background: var(--ink); color: white; border-right: 1px solid #666; font-size: 18px; line-height: 1.25; text-align: left; }
-        .scenario-table td { padding: 13px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line-strong); font-size: 19px; line-height: 1.34; vertical-align: top; }
+        .scenario-table th { padding: 10px 11px; background: var(--ink); color: white; border-right: 1px solid #666; font-size: 16px; line-height: 1.2; text-align: left; }
+        .scenario-table td { padding: 9px 11px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line-strong); font-size: 16px; line-height: 1.28; vertical-align: middle; }
         .scenario-table tr:nth-child(even) td { background: #eeeeea; }
         .scenario-table td:first-child { font-weight: 800; color: var(--red-dark); }
-        .scenario-table th:nth-child(1) { width: 15%; }
-        .scenario-table th:nth-child(2) { width: 18%; }
-        .scenario-table th:nth-child(3) { width: 25%; }
-        .scenario-table th:nth-child(4) { width: 25%; }
-        .scenario-table th:nth-child(5) { width: 17%; }
-        .matrix-takeaway { display: flex; justify-content: space-between; align-items: center; margin-top: 17px; font-size: 22px; font-weight: 700; }
-        .matrix-takeaway strong { color: var(--red); }
+        .scenario-table th:nth-child(1) { width: 13%; }
+        .scenario-table th:nth-child(2) { width: 31%; }
+        .scenario-table th:nth-child(3) { width: 29%; }
+        .scenario-table th:nth-child(4) { width: 12%; }
+        .scenario-table th:nth-child(5) { width: 15%; }
+        .priority { display: inline-block; min-width: 82px; padding: 6px 8px; text-align: center; border: 1px solid var(--ink); font: 800 12px/1 var(--font-display); }
+        .priority.now { background: var(--red); border-color: var(--red); color: white; }
+        .priority.next { background: var(--soft-secondary); border-color: var(--secondary); color: #6B4500; }
+        .priority.tbd { background: white; border-style: dashed; color: var(--muted); }
+        .model-status { display: inline-block; padding: 5px 7px; border-left: 5px solid var(--line-strong); background: var(--soft-gray); font-size: 14px; font-weight: 800; }
+        .model-status.partial { border-color: var(--red); background: var(--soft-red); }
+        .business-diagram { margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--ink); }
+        .business-diagram h3 { font-size: 23px; margin-bottom: 18px; }
+        .business-circles { display: flex; align-items: center; justify-content: center; gap: 66px; }
+        .business-circle { position: relative; width: 230px; height: 230px; flex: 0 0 230px; display: grid; align-content: center; justify-items: center; padding: 25px; border: 2px solid var(--ink); border-radius: 50%; background: rgba(247,247,243,.98); text-align: center; }
+        .business-circle:nth-child(2), .business-circle:nth-child(4) { border-color: var(--red); background: var(--soft-red); }
+        .business-circle:not(:last-child)::after { content: "→"; position: absolute; right: -50px; top: 94px; color: var(--red); font-size: 32px; font-weight: 900; }
+        .business-circle b { display: block; margin-bottom: 9px; font-size: 24px; line-height: 1.2; }
+        .business-circle span { font-size: 16px; line-height: 1.34; color: var(--muted); }
 
         /* === SLIDE 6: VALUE LOGIC === */
         .value-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 28px; }
@@ -459,7 +483,7 @@
             <!-- === SLIDE 01 / COVER === -->
             <section class="slide cover active" data-title="封面">
                 <div class="mast">TREE LIFE / PRODUCT FRAMEWORK</div>
-                <div class="date">2026.11.25</div>
+                <div class="date">2026.12.01</div>
                 <div class="formula reveal">點數 <b>×</b> 券規則 <b>×</b> 交易觸發 <b>×</b> 清結算</div>
                 <div class="red-block"><div class="index">PRODUCT<br><strong>01</strong></div></div>
                 <h1 class="cover-title reveal">樹配券<span>產品定義</span>與商業模式框架</h1>
@@ -474,7 +498,7 @@
                     <div class="definition-layout">
                         <article class="definition-statement reveal">
                             <p class="big">將會員的<strong>點數</strong>轉換為可於特定交易情境折抵之<strong>券權益</strong>，串接券規則、交易觸發與清結算。</p>
-                            <div class="not">樹配券、樹享券與小樹 Check：暫視為同一底層能力的不同商業包裝，而非三套獨立產品。</div>
+                            <div class="not">樹配券、樹享券與小樹 Check：暫視為同一底層能力的不同商業包裝，而非三套獨立產品。券可由會員以點數兌換，也可由企業採購後作為行銷或福利工具派送。</div>
                             <div class="capability-chain">
                                 <div><b>點數</b><small>VALUE SOURCE</small></div>
                                 <div><b>券規則</b><small>RULE ENGINE</small></div>
@@ -485,9 +509,9 @@
                         <div class="principles reveal">
                             <div class="principle"><span class="number-box red-box">01</span><div><h3>收入原則上不直接來自會員</h3><p>資源主要由銀行、通路、企業或合作夥伴投入。</p></div></div>
                             <div class="principle"><span class="number-box">02</span><div><h3>會員不以現金或其他資產購券</h3><p>避免承擔票券發行及履約保證角色。</p></div></div>
-                            <div class="principle"><span class="number-box">03</span><div><h3>共用底層、依情境調整包裝</h3><p>差異由取得、條件、觸發、通路與出資方式形成。</p></div></div>
+                            <div class="principle"><span class="number-box">03</span><div><h3>以「交易折抵模組」鎖定初期範疇</h3><p>初期以點數換券、信用卡發卡觸發、刷卡金折抵為主；後續配合商模發展逐步拓展。</p></div></div>
                             <div class="principle"><span class="number-box">04</span><div><h3>點數與券分開清算</h3><p>先用票券折抵後，剩餘金額仍可用點數結算；券可能由點數換得（合併使用／合併計算），也可能由活動取得。</p></div></div>
-                            <div class="principle"><span class="number-box">05</span><div><h3>短期以信用卡交易觸發為主</h3><p>不先整合 POS；逐步擴至支付工具與商戶結帳 API。</p></div></div>
+                            <div class="principle"><span class="number-box">05</span><div><h3>短期以信用卡發卡觸發為主</h3><p>不先整合 POS；逐步擴至支付工具與商戶結帳 API。</p></div></div>
                         </div>
                     </div>
                 </div>
@@ -498,80 +522,59 @@
             <section class="slide" data-title="五維產品框架">
                 <div class="slide-pad">
                     <header class="slide-head"><span class="section">02 / PRODUCT MODEL</span><span class="folio">03</span></header>
-                    <h2 class="slide-title reveal">一個券方案，是<span class="red">五個獨立維度</span>的組合</h2>
+                    <h2 class="slide-title reveal">從使用者視角理解：<span class="red">拿到什麼、如何取得、何時使用</span></h2>
                     <div class="dimension-formula reveal">
                         <span>價值定義</span><i>×</i><span>使用條件</span><i>×</i><span>獲得機制</span><i>×</i><span>使用機制</span><i>×</i><span>折抵對象</span>
                     </div>
+                    <div class="tree-voucher-path reveal"><b>樹配券串接</b><span>定額 22 元</span><span>指定品牌／支付</span><span>設定自動兌換</span><span>信用卡發卡觸發</span><span>折抵刷卡金</span></div>
                     <div class="dimension-grid">
-                        <article class="dimension-card reveal"><div class="dimension-no">01</div><h3>價值定義</h3><p>會員實際拿到什麼價值；不混入門檻、效期或觸發流程。</p><ul><li class="current-item">定額折抵 <em>NOW</em></li><li class="future-item">餘額型 <em>FUTURE</em></li><li class="future-item">比例折扣 <em>FUTURE</em></li><li class="future-item">商品／權益／回饋 <em>FUTURE</em></li></ul></article>
-                        <article class="dimension-card reveal"><div class="dimension-no">02</div><h3>使用條件</h3><p>可同時疊加多項條件；退款、取消與到期亦需定義。</p><ul><li class="current-item">無門檻／滿額 <em>NOW</em></li><li class="current-item">指定通路／支付 <em>NOW</em></li><li class="current-item">效期／次數／併用 <em>NOW</em></li><li class="future-item">指定商品 <em>FUTURE</em></li></ul></article>
-                        <article class="dimension-card reveal"><div class="dimension-no">03</div><h3>獲得機制</h3><p>會員主動選擇，或預先指定品牌後，在該品牌消費時自動兌換。</p><ul><li class="current-item">會員主動兌換 <em>NOW</em></li><li class="current-item">會員設定自動兌換 <em>NOW</em></li><li class="future-item">定期／訂閱兌換 <em>FUTURE</em></li><li class="future-item">人工營運派發 <em>FUTURE</em></li></ul></article>
-                        <article class="dimension-card reveal"><div class="dimension-no">04</div><h3>使用機制</h3><p>券在哪個交易節點被查詢、預占、核銷或觸發回饋。</p><ul><li class="current-item">信用卡收單觸發 <em>NOW</em></li><li class="future-item">通路結帳流程 <em>FUTURE</em></li><li class="future-item">其他支付工具 <em>FUTURE</em></li><li class="future-item">會員出示核銷 <em>FUTURE</em></li></ul></article>
-                        <article class="dimension-card reveal"><div class="dimension-no">05</div><h3>折抵對象</h3><p>核銷後，最終被降低或被交付的是哪一種價值。</p><ul><li class="current-item">折抵刷卡金 <em>NOW</em></li><li class="future-item">贈與點數 <em>FUTURE</em></li><li class="future-item">贈與商品 <em>FUTURE</em></li><li class="future-item">服務或權益 <em>FUTURE</em></li></ul></article>
+                        <article class="dimension-card reveal"><div class="dimension-no">01</div><h3>我拿到什麼？</h3><p>使用者能直接感受到的券價值，不混入門檻或使用流程。</p><ul><li class="current-item tree-voucher-item">定額折抵 <em>NOW</em></li><li class="next-item">健檢／旅遊餘額型 <em>NEXT</em></li><li class="discuss-item">比例折扣 <em>TBD</em></li><li class="discuss-item">商品／權益／回饋 <em>TBD</em></li></ul></article>
+                        <article class="dimension-card reveal"><div class="dimension-no">02</div><h3>什麼條件能用？</h3><p>使用者需要理解門檻、場域、效期與能否和其他優惠併用。</p><ul><li class="current-item">無門檻／滿額 <em>NOW</em></li><li class="current-item tree-voucher-item">指定通路／支付 <em>NOW</em></li><li class="current-item">效期／次數／併用 <em>NOW</em></li><li class="discuss-item">小樹購指定商品 <em>TBD</em></li></ul></article>
+                        <article class="dimension-card reveal"><div class="dimension-no">03</div><h3>我怎麼取得？</h3><p>使用者主動兌換，或先設定偏好後由系統在符合條件時執行。</p><ul><li class="current-item">會員主動兌換 <em>NOW</em></li><li class="current-item tree-voucher-item">會員設定自動兌換 <em>NOW</em></li><li class="next-item">行銷／福利派發 <em>NEXT</em></li><li class="discuss-item">定期／訂閱兌換 <em>TBD</em></li></ul></article>
+                        <article class="dimension-card reveal"><div class="dimension-no">04</div><h3>何時被使用？</h3><p>使用者在交易或核銷節點，感受到券被查詢、預占與使用。</p><ul><li class="current-item tree-voucher-item">信用卡發卡觸發 <em>NOW</em></li><li class="next-item">通路結帳流程 <em>NEXT</em></li><li class="discuss-item">其他支付工具 <em>TBD</em></li><li class="discuss-item">會員出示／線下核銷 <em>TBD</em></li></ul></article>
+                        <article class="dimension-card reveal"><div class="dimension-no">05</div><h3>最後折抵什麼？</h3><p>券使用後，使用者的帳單、消費金額或取得的權益如何改變。</p><ul><li class="current-item tree-voucher-item">折抵刷卡金 <em>NOW</em></li><li class="next-item">健檢／旅遊消費 <em>NEXT</em></li><li class="discuss-item">贈與點數／商品 <em>TBD</em></li><li class="discuss-item">其他服務或權益 <em>TBD</em></li></ul></article>
                     </div>
+                    <div class="status-legend reveal"><span class="now">NOW：現行已確定</span><span class="next">NEXT：預計推進，聚焦健檢／旅遊餘額型</span><span class="discuss">TO BE DISCUSSED：其他可擴展方向</span></div>
                 </div>
-                <div class="source-note">RULE / 五維需分開描述，差異盡量由設定表達</div>
+                <div class="source-note">RULE / 以使用者理解組合五維；綠底標示樹配券目前串接路徑</div>
             </section>
 
-            <!-- === SLIDE 04 / OPERATING MODEL === -->
-            <section class="slide" data-title="必要產品欄位與運作模型">
+            <!-- === SLIDE 04 / SCENARIO & BUSINESS MODEL === -->
+            <section class="slide" data-title="六種情境覆蓋">
                 <div class="slide-pad">
-                    <header class="slide-head"><span class="section">03 / OPERATING MODEL</span><span class="folio">04</span></header>
-                    <h2 class="slide-title reveal">五維定義行為，<span class="red">責任與金流</span>定義商業模式</h2>
-                    <div class="operating-layout">
-                        <div class="flow-panel reveal">
-                            <div class="flow-title">共用能力鏈</div>
-                            <div class="flow-row">
-                                <div class="flow-node"><b>點數帳戶</b><small>MEMBER VALUE</small></div><div class="flow-arrow">→</div>
-                                <div class="flow-node focus"><b>券物件＋規則</b><small>SHARED CORE</small></div><div class="flow-arrow">→</div>
-                                <div class="flow-node"><b>交易事件</b><small>CARD / API</small></div>
-                            </div>
-                            <div class="separation">
-                                <div class="mode red-mode"><h3>合併使用</h3><p>現行外部點數一律先轉為「生活點」，再以生活點完成使用；各點數來源先被匯入同一餘額。<span class="price-model">計價：依轉入／使用的點數額計價</span></p></div>
-                                <div class="mode"><h3>合併計算</h3><p>完成用點預算計畫後，分別向不同點數發行商發出 request 扣點；外部點數不先轉為生活點。<span class="price-model">計價：依券張數或 request 呼叫次數計價</span></p></div>
-                            </div>
-                            <div class="not" style="margin-top:26px;padding:17px 20px;background:#111;color:white;font-size:19px;line-height:1.45;">原則：交易、查核、對帳與責任歸屬必須清楚；點數與券可同場使用，但不可失去可稽核性。</div>
-                        </div>
-                        <div class="field-grid reveal">
-                            <div class="field"><b>發行與履約</b><span>誰發行？誰承擔未用、到期與履約責任？</span></div>
-                            <div class="field"><b>出資與補貼</b><span>銀行、通路、企業、平台各負擔多少？</span></div>
-                            <div class="field"><b>收入與計價模式</b><span>依點數額、券張數或 request 呼叫次數計費。</span></div>
-                            <div class="field"><b>清結算關係</b><span>先轉生活點，或由各發行商分別扣點與對帳。</span></div>
-                            <div class="field"><b>身分與綁定</b><span>會員、企業、通路與門店如何確認關係。</span></div>
-                            <div class="field"><b>例外與稅務</b><span>退款、取消、未用餘額、稅務及風險責任。</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="source-note">REQUIREMENT / 每個方案除五維外，仍需補齊發行、出資、收入、清算與風險</div>
-            </section>
-
-            <!-- === SLIDE 05 / SCENARIO COVERAGE === -->
-            <section class="slide" data-title="七種情境覆蓋">
-                <div class="slide-pad">
-                    <header class="slide-head"><span class="section">04 / SCENARIO COVERAGE</span><span class="folio">05</span></header>
-                    <h2 class="slide-title reveal">七種情境，可由<span class="red">同一組底層能力</span>覆蓋</h2>
+                    <header class="slide-head"><span class="section">03 / SCENARIO &amp; BUSINESS MODEL</span><span class="folio">04</span></header>
+                    <h2 class="slide-title reveal">情境優先序，取決於<span class="red">確定程度與商模完整度</span></h2>
                     <div class="matrix-wrap reveal">
                         <table class="scenario-table">
-                            <thead><tr><th>情境</th><th>價值</th><th>取得</th><th>使用觸發</th><th>折抵對象</th></tr></thead>
+                            <thead><tr><th>情境</th><th>代表性產品組合</th><th>使用與折抵</th><th>優先序／確定程度</th><th>商模狀態</th></tr></thead>
                             <tbody>
-                                <tr><td>樹配券</td><td>定額折抵 22 元</td><td>會員設定自動兌換：20 點；指定品牌</td><td>信用卡收單觸發</td><td>折抵刷卡金</td></tr>
-                                <tr><td>樹享券</td><td>品牌出資定額 100 元</td><td>行銷派發特定族群／VIP</td><td>線下出示，結帳時折抵</td><td>折抵結帳金額</td></tr>
-                                <tr><td>小樹 Check</td><td>直接回饋點數</td><td>會員設定／營運設定</td><td>信用卡；未來結帳</td><td>贈與點數（未來）</td></tr>
-                                <tr><td>自建票券</td><td>商品權益</td><td>會員主動兌換／行銷派發</td><td>品牌結帳；線下由通路按鈕核銷</td><td>取得特定商品</td></tr>
-                                <tr><td>永悅健檢</td><td>餘額型健檢券</td><td>企業派券給員工</td><td>線上預約並刷卡付費</td><td>折抵健檢消費</td></tr>
-                                <tr><td>國壽旅遊</td><td>旅遊商品／權益</td><td>會員主動兌換</td><td>旅遊結帳流程（未來）</td><td>旅遊權益（未來）</td></tr>
-                                <tr><td>中小型商家券</td><td>彼得好咖啡美式兌換券</td><td>透過 LBS 定位周遭企業客戶，以 1 點兌換</td><td>線下出示；通路按鈕被動核銷</td><td>取得美式咖啡</td></tr>
+                                <tr><td>樹配券</td><td>20 點自動兌換 22 元；會員先指定品牌</td><td>信用卡發卡觸發，折抵刷卡金</td><td><span class="priority now">NOW</span></td><td><span class="model-status partial">完全確定</span></td></tr>
+                                <tr><td>永悅健檢</td><td>企業派發員工餘額型健檢券</td><td>線上預約並刷卡，折抵健檢消費</td><td><span class="priority next">NEXT</span></td><td><span class="model-status">待定義</span></td></tr>
+                                <tr><td>國壽旅遊</td><td>會員取得旅遊餘額型券</td><td>旅遊結帳流程，折抵旅遊消費</td><td><span class="priority next">NEXT</span></td><td><span class="model-status">待定義</span></td></tr>
+                                <tr><td>樹享券</td><td>品牌出資定額 100 元，行銷派發特定族群</td><td>線下出示，結帳時折抵</td><td><span class="priority tbd">TO BE DISCUSSED</span></td><td><span class="model-status">待定義</span></td></tr>
+                                <tr><td>小樹 Check</td><td>會員設定或行銷設定，直接回饋點數</td><td>信用卡或未來結帳流程，贈與點數</td><td><span class="priority tbd">TO BE DISCUSSED</span></td><td><span class="model-status">待定義</span></td></tr>
+                                <tr><td>自建票券</td><td>會員兌換或行銷派發商品權益</td><td>品牌結帳／線下被動核銷，取得商品</td><td><span class="priority tbd">TO BE DISCUSSED</span></td><td><span class="model-status">待定義</span></td></tr>
                             </tbody>
                         </table>
                     </div>
-                    <div class="matrix-takeaway reveal"><span>共同底層：券物件・規則引擎・取得流程・核銷狀態機</span><strong>差異以設定表達，而非重做系統</strong></div>
+                    <div class="business-diagram reveal">
+                        <h3>每個情境進入開發前，需共同定義的商業與營運邊界</h3>
+                        <div class="business-circles">
+                            <div class="business-circle"><b>出資與補貼</b><span>銀行、品牌、企業或平台各自負擔多少</span></div>
+                            <div class="business-circle"><b>收入模式</b><span>券費 $2、API 平台服務費、點數費用等</span></div>
+                            <div class="business-circle"><b>清算模型</b><span>合併清算 vs 合併計算；轉生活點或分別扣點</span></div>
+                            <div class="business-circle"><b>身分綁定</b><span>集團內 mapping table；外部會員另行綁定</span></div>
+                            <div class="business-circle"><b>逆流程與例外</b><span>退款、取消、到期、失敗補償與履約責任</span></div>
+                        </div>
+                    </div>
                 </div>
+                <div class="source-note">GATE / 優先序不是功能清單；需先確認確定程度、商模與營運責任</div>
             </section>
 
-            <!-- === SLIDE 06 / VALUE LOGIC === -->
+            <!-- === SLIDE 05 / VALUE PROPOSITION === -->
             <section class="slide" data-title="通路與會員價值">
                 <div class="slide-pad">
-                    <header class="slide-head"><span class="section">05 / VALUE PROPOSITION</span><span class="folio">06</span></header>
+                    <header class="slide-head"><span class="section">04 / VALUE PROPOSITION</span><span class="folio">05</span></header>
                     <h2 class="slide-title reveal">通路銷售策略與<span class="red">會員溝通策略</span></h2>
                     <div class="value-layout">
                         <article class="value-panel reveal"><h3>通路銷售策略</h3>
@@ -594,10 +597,10 @@
                 </div>
             </section>
 
-            <!-- === SLIDE 07 / PRODUCT ROADMAP === -->
+            <!-- === SLIDE 06 / PRODUCT ROADMAP === -->
             <section class="slide" data-title="短期產品規劃">
                 <div class="slide-pad">
-                    <header class="slide-head"><span class="section">06 / PRODUCT ROADMAP</span><span class="folio">07</span></header>
+                    <header class="slide-head"><span class="section">05 / PRODUCT ROADMAP</span><span class="folio">06</span></header>
                     <h2 class="slide-title reveal"><span class="red">短期內產品規劃方向與目標</span></h2>
                     <p class="slide-subtitle roadmap-note reveal">後續待開發項目將配合業務開發節奏，逐步驗證、迭代與產品化。</p>
                     <div class="decision-layout">
@@ -605,14 +608,14 @@
                             <div class="decision-item"><div class="mark">01</div><p>不納入會員以現金或其他資產購券。</p></div>
                             <div class="decision-item"><div class="mark">02</div><p>短期不開發 POS 核銷。</p></div>
                             <div class="decision-item"><div class="mark">03</div><p>會員主動出示 QR／條碼／券碼列為未來潛在項目。</p></div>
-                            <div class="decision-item"><div class="mark">04</div><p>近期以信用卡交易觸發為主，並尋找其他支付工具。</p></div>
+                            <div class="decision-item"><div class="mark">04</div><p>近期以信用卡發卡觸發為主，並尋找其他支付工具。</p></div>
                             <div class="decision-item"><div class="mark">05</div><p>樹配券、樹享券、小樹 Check 共用底層能力。</p></div>
                             <div class="decision-item"><div class="mark">06</div><p>點數與券採可稽核、可分開清算的架構。</p></div>
                         </div>
                         <div class="horizon reveal">
-                            <div class="horizon-box now"><h3>NOW</h3><div><p><strong>樹配券第一版</strong><br>會員指定品牌，以 20 點設定自動兌換 22 元券；信用卡收單觸發並折抵刷卡金。</p></div></div>
-                            <div class="horizon-box"><h3>NEXT</h3><div><p><strong>業務合作驅動的串接</strong><br>依已確認合作案，導入商戶 API、線下被動核銷與指定通路能力。</p></div></div>
-                            <div class="horizon-box"><h3>FUTURE</h3><div><p><strong>逐步迭代</strong><br>其他支付、會員出示與更多券型，隨業務驗證及合作節奏逐項開發。</p></div></div>
+                            <div class="horizon-box now"><h3>NOW</h3><div><p><strong>樹配券第一版</strong><br>會員指定品牌，以 20 點設定自動兌換 22 元券；信用卡發卡觸發並折抵刷卡金。</p></div></div>
+                            <div class="horizon-box"><h3>NEXT</h3><div><p><strong>健檢與旅遊餘額型</strong><br>依已確認合作案，完成企業／會員取得、餘額管理與通路結帳流程。</p></div></div>
+                            <div class="horizon-box"><h3>TBD</h3><div><p><strong>業務合作驅動的擴展</strong><br>其他支付、會員出示、線下核銷與更多券型，隨商模驗證逐項討論。</p></div></div>
                         </div>
                     </div>
                 </div>
@@ -622,7 +625,7 @@
 
     <!-- === PRESENTATION CONTROLS === -->
     <nav class="deck-controls" aria-label="簡報進度">
-        <span id="pageCount">01 / 07</span>
+        <span id="pageCount">01 / 06</span>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
         <span>← → / SPACE</span>
     </nav>
